@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indic Transliteration</title>
+</head>
+<body>
+    <h1>Transliterate Indian Languages</h1>
+    <form action="/transliterate" method="post">
+        <textarea name="text" rows="4" cols="50" placeholder="Enter text to transliterate...">{{ original_text or '' }}</textarea><br><br>
+        <select name="language">
+            <option value="all">All Languages</option>
+            {% for lang in languages %}
+            <option value="{{ lang }}">{{ lang }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Transliterate</button>
+    </form>
+
+    {% if transliterated_text %}
+    <h2>Original Text:</h2>
+    <p>{{ original_text }}</p>
+    <h2>Transliterated Text:</h2>
+    <pre>{{ transliterated_text }}</pre>
+    {% endif %}
+</body>
+</html>
